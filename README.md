@@ -13,26 +13,51 @@ Using the [Kaggle IMDb Dataset of Top 1000 Movies and TV Shows](https://www.kagg
 
 ### Research Questions
 
-- **Q1:** What are the main characteristics of the IMDb Top 100 movies in terms of genre, runtime, release year, certificate, and director? *(Implemented in Part 1)*
-- **Q2:** What relationships exist between IMDb Rating, Metascore, number of votes, and box office gross among the IMDb Top 100 movies? *(Planned)*
-- **Q3:** Are there significant differences in audience ratings and box office performance between different genres and release periods? *(Planned)*
+- **Q1:** What are the main characteristics of the IMDb Top 100 movies in terms of genre, runtime, release year, certificate, and director? *(Completed in Part 1)*
+- **Q2:** What relationships exist between IMDb Rating, Metascore, number of votes, and box office gross among the IMDb Top 100 movies? *(Planned — `notebooks/part2_q2_correlation/`)*
+- **Q3:** Are there significant differences in audience ratings and box office performance between different genres and release periods? *(Planned — `notebooks/part3_q3_group_tests/`)*
 
 ## Repository Structure
 
 ```text
 imdb-top100-analysis/
-├── Part1_Cleaning_and_Q1_EDA.ipynb   # Part 1: Data cleaning, feature engineering, Q1 EDA & charts
-├── imdb_top_1000.csv                 # Raw Kaggle IMDb Top 1000 dataset (1,000 rows × 16 cols)
-├── top100_cleaned.csv                # Cleaned Top 100 dataset with derived features (100 rows × 19 cols)
-├── figures/                          # High-resolution (300 DPI) PNG visualizations
-│   ├── q1_primary_genre_bar.png
-│   ├── q1_certificate_bar.png
-│   ├── q1_top_directors_bar.png
-│   └── q1_decade_bar.png
-├── requirements.txt                  # Python package dependencies
+├── data/
+│   ├── raw/
+│   │   └── imdb_top_1000.csv          # Raw Kaggle dataset (read-only, do not edit)
+│   └── processed/
+│       └── top100_cleaned.csv         # Cleaned Top 100 dataset (shared input for Q2/Q3)
+├── notebooks/
+│   ├── part1_cleaning_q1_eda/
+│   │   └── Part1_Cleaning_and_Q1_EDA.ipynb
+│   ├── part2_q2_correlation/          # Put Q2 correlation notebooks here
+│   └── part3_q3_group_tests/          # Put Q3 group-comparison notebooks here
+├── figures/
+│   ├── q1/                            # 300 DPI PNG charts for Q1
+│   │   ├── q1_primary_genre_bar.png
+│   │   ├── q1_certificate_bar.png
+│   │   ├── q1_top_directors_bar.png
+│   │   └── q1_decade_bar.png
+│   ├── q2/                            # Put Q2 charts here (300 DPI PNG)
+│   └── q3/                            # Put Q3 charts here (300 DPI PNG)
+├── docs/                              # Proposal PDF, presentation slides, report drafts
+├── requirements.txt                   # Python package dependencies
 ├── .gitignore
 └── README.md
 ```
+
+## Team Contribution Guide
+
+To keep submissions organized and avoid merge conflicts:
+
+- **Datasets:** Never modify `data/raw/imdb_top_1000.csv`. For Q2 and Q3, read from `../../data/processed/top100_cleaned.csv`.
+- **Notebooks:** Save your work in the matching folder:
+  - Q1 / Cleaning → `notebooks/part1_cleaning_q1_eda/`
+  - Q2 (Correlation & `Rating_Gap`) → `notebooks/part2_q2_correlation/`
+  - Q3 (Shapiro-Wilk, ANOVA / Kruskal-Wallis) → `notebooks/part3_q3_group_tests/`
+- **Figures:** Export 300 DPI PNG charts into `figures/q1/`, `figures/q2/`, or `figures/q3/` with lowercase snake_case filenames (e.g., `q2_correlation_heatmap.png`).
+- **Documents:** Place proposals, slides, and report drafts in `docs/`.
+- **Language:** Write all code, comments, notebook markdown, chart labels, and commit messages in **English**.
+- **Git Workflow:** Pull the latest `main` before starting work, use feature branches (e.g., `feat/q2-correlation`) for major changes, and open a Pull Request to merge into `main`.
 
 ## Methodology Summary (Part 1)
 
@@ -65,15 +90,16 @@ imdb-top100-analysis/
 
 | Primary Genre | Certificate |
 | :---: | :---: |
-| ![Primary Genre](figures/q1_primary_genre_bar.png) | ![Certificate](figures/q1_certificate_bar.png) |
+| ![Primary Genre](figures/q1/q1_primary_genre_bar.png) | ![Certificate](figures/q1/q1_certificate_bar.png) |
 
 | Top 10 Directors | Release Decade |
 | :---: | :---: |
-| ![Top 10 Directors](figures/q1_top_directors_bar.png) | ![Decade](figures/q1_decade_bar.png) |
+| ![Top 10 Directors](figures/q1/q1_top_directors_bar.png) | ![Decade](figures/q1/q1_decade_bar.png) |
 
 ## How to Reproduce
 
 ```bash
 pip install -r requirements.txt
+cd notebooks/part1_cleaning_q1_eda
 jupyter nbconvert --to notebook --execute --inplace Part1_Cleaning_and_Q1_EDA.ipynb
 ```
